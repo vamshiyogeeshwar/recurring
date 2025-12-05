@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Update Subscription</title>
+
+  <link rel="stylesheet" href="/fronetnd/style.css">
+</head>
+
+<body>
+
+  <header class="top-bar modern-bar">
+    <div style="width: 70px;"></div> 
+  </header>
+  <!-- Modify Form -->
+  <div id="modifyForm">
+    <h3>Update Subscription</h3>
+    <input type="text" id="newReceiver" placeholder="New Receiver Address">
+    <input type="text" id="newAmount" placeholder="New Amount (ETH)">
+    <select id="newMode">
+      <option value="frequency">Daily / Weekly / Monthly</option>
+      <option value="interval">Interval (Minutes)</option>
+    </select>
+
+    <div id="newFrequencySection">
+      <select id="newFrequency">
+        <option value="daily">Daily</option>
+        <option value="weekly">Weekly</option>
+        <option value="monthly">Monthly</option>
+      </select>
+    </div>
+
+    <div id="newIntervalSection" style="display:none">
+      <select id="newIntervalMinutes">
+        <option value="30">30 minutes</option>
+        <option value="45">45 minutes</option>
+        <option value="60">1 hour</option>
+        <option value="180">3 hours</option>
+        <option value="360">6 hours</option>
+        <option value="720">12 hours</option>
+        <option value="custom">Custom</option>
+      </select>
+
+      <input id="newCustomInterval" type="number" placeholder="Custom Minutes (ex: 17)" style="display:none">
+    </div>
+
+    <button class="btn" onclick="updateSubscription()">Proceed</button>
+    <button class="home-btn back-btn" onclick="goBack()">Back</button>
+  </div>
+
+  <script src="update.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,76 @@
+<!--table-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Subscriptions</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background"></div>
+    <header class="top-bar modern-bar">
+        <button class="home-btn back-btn" onclick="goBack()">⬅ Back</button>
+
+        <div style="width: 70px;"></div> 
+    </header>
+
+
+    <div class="dashboard-container">
+
+        <div class="card modern-card">
+
+            <div class="info-header">
+                <p class="sub-text">View all your active recurring payments</p>
+                <button class="btn refresh" onclick="listSubscriptions()">⟳ Refresh</button>
+            </div>
+
+            <table id="subscriptionsTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Receiver</th>
+                        <th>Amount</th>
+                        <th>Frequency</th>
+                        <th>Last Payment</th>
+                        <th>Next Payment</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+        </div>
+
+        <div id="subscriptionModal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeModal()">&times;</span>
+                <h3>Subscription Details</h3>
+                <p><strong>ID:</strong> <span id="modal-id"></span></p>
+                <p><strong>Receiver:</strong> <span id="modal-receiver"></span></p>
+                <p><strong>Amount:</strong> <span id="modal-amount"></span></p>
+                <p><strong>Frequency:</strong> <span id="modal-frequency"></span></p>
+                <p><strong>Last Payment:</strong> <span id="modal-lastRun"></span></p>
+                <p><strong>Next Payment:</strong> <span id="modal-nextRun"></span></p>
+                <button class="btn cancel-btn" onclick="cancelFromModal()">Cancel Subscription</button>
+            </div>
+        </div>
+
+
+    </div>
+
+    <script src="script.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", listSubscriptions);
+
+        function goBack() {
+            window.location.href = "./subscription.html";
+        }
+    </script>
+</body>
+
+</html>

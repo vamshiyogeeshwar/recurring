@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+      <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+   <header class="top-bar modern-bar">
+        <button class="home-btn back-btn" onclick="goBack()">⬅ Back</button>
+
+        <div style="width: 70px;"></div>
+    </header>
+
+
+    <div class="subscription-container2">
+
+      <a href="./qr.html">QR</a>
+
+
+  
+      <h2>Create Subscription</h2>
+      <input type="text" id="receiver" placeholder="Receiver Address">
+      <input type="text" id="amount" placeholder="Amount (ETH)">
+      <label>Select Type:</label>
+      <select id="mode">
+        <option value="frequency">Daily / Weekly / Monthly</option>
+        <option value="interval">Time Interval (Minutes)</option>
+      </select>
+
+
+      <div id="frequencySection">
+        <select id="frequency">
+          <option value="daily">Daily</option>
+          <option value="weekly">Weekly</option>
+          <option value="monthly">Monthly</option>
+        </select>
+      </div>
+      <div id="intervalSection" style="display:none;">
+        <select id="intervalMinutes">
+          <option value="30">Every 30 Minutes</option>
+          <option value="45">Every 45 Minutes</option>
+          <option value="60">Every 1 Hour</option>
+          <option value="180">Every 3 Hours</option>
+          <option value="360">Every 6 Hours</option>
+          <option value="720">Every 12 Hours</option>
+          <option value="custom">Custom (Minutes)</option>
+        </select>
+
+        <input type="number" id="customInterval" placeholder="Enter custom minutes"
+          style="display:none; margin-top:5px;">
+      </div>
+      <div class="form-buttons">
+        <button class="btn" onclick="createSubscription()">Submit</button>
+        
+      </div>
+    </div>
+
+     <script src="script.js"></script>
+     <script>
+      function goBack() {
+            window.location.href = "./subscription.html";
+        }
+     </script>
+</body>
+</html>
